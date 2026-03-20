@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation - Akbar & Siti</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #5a4634;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #f8f1e7, #e6d3b3);
+      position: relative;
+    }
+
+    /* MOTIF BACKGROUND */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+      opacity: 0.15;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* COVER SCREEN */
+    .cover {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg,#f8f1e7,#e6d3b3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      text-align: center;
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+    }
+
+    .open-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: #8b6b4a;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* BUNGA JATUH */
+    .flower {
+      position: fixed;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      background-image: url('https://png.pngtree.com/png-clipart/20210311/original/pngtree-pink-flower-petal-png-image_6050306.png');
+      background-size: cover;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h1 { font-family: 'Playfair Display', serif; font-size: 38px; }
+    h2 { font-weight: 300; margin-bottom: 10px; letter-spacing: 2px; }
+
+    .guest { margin-top: 10px; color: #8a6b4a; }
+
+    .card {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 420px;
+      border: 1px solid rgba(200,170,120,0.3);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: #8b6b4a;
+      color: white;
+      text-decoration: none;
+    }
+
+    .fade { opacity: 0; transform: translateY(30px); transition: 1s; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+
+    .slider { position: relative; overflow: hidden; border-radius: 15px; }
+    .slide { position: absolute; width: 100%; opacity: 0; transition: 1.5s; }
+    .slide.active { opacity: 1; position: relative; }
+
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <h2>Undangan Pernikahan</h2>
+  <h1>Akbar & Siti</h1>
+  <p id="guestCover"></p>
+  <button class="open-btn" onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- FLOWERS -->
+<script>
+for(let i=0;i<15;i++){
+  let f=document.createElement('div');
+  f.className='flower';
+  f.style.left=Math.random()*100+'%';
+  f.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="section fade">
+  <h2>THE WEDDING OF</h2>
+  <h1>Akbar Liyan Arfiyan & Siti Sasam</h1>
+  <div class="guest" id="guestName"></div>
+</div>
+
+<div class="section fade">
+  <div class="card">
+    <h3>Sabtu, 11 April 2026</h3>
+    <p>Gedung Mahadaya, Ciledug</p>
+    <div id="countdown"></div>
+  </div>
+</div>
+
+<div class="section fade">
+  <div class="card gallery">
+    <h3>Galeri</h3>
+    <div class="slider">
+      <img src="foto1.jpg" class="slide active">
+      <img src="foto2.jpg" class="slide">
+    </div>
+  </div>
+</div>
+
+<div class="section fade">
+  <div class="card">
+    <h3>Lokasi</h3>
+    <img src="https://maps.googleapis.com/maps/api/staticmap?center=Gedung+Mahadaya+Ciledug&zoom=15&size=400x200&markers=color:red%7CGedung+Mahadaya+Ciledug" style="width:100%; border-radius:15px;">
+    <a class="btn" href="https://maps.app.goo.gl/straDqETpk2E8By88" target="_blank">Buka Maps</a>
+  </div>
+</div>
+
+<div class="section fade">
+  <div class="card">
+    <h3>RSVP</h3>
+    <a class="btn" id="rsvpBtn" target="_blank">Konfirmasi</a>
+  </div>
+</div>
+
+<script>
+// buka undangan
+function openInvite(){
+  document.getElementById('cover').style.display='none';
+}
+
+// nama tamu
+const params=new URLSearchParams(window.location.search);
+const guest=params.get('to');
+if(guest){
+  document.getElementById('guestName').innerHTML='Kepada Yth: '+guest;
+  document.getElementById('guestCover').innerHTML=guest;
+}
+
+// rsvp
+const phone="6289520736233";
+const msg=`Halo, saya ${guest||''} ingin hadir di pernikahan Akbar & Siti`;
+document.getElementById('rsvpBtn').href=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+// slider
+let slides=document.querySelectorAll('.slide');
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove('active');
+  i=(i+1)%slides.length;
+  slides[i].classList.add('active');
+},4000);
+
+// fade
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+  faders.forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-100){
+      el.classList.add('show');
+    }
+  });
+});
+
+// countdown
+const target=new Date("April 11, 2026 08:00:00").getTime();
+setInterval(()=>{
+  let d=target-new Date().getTime();
+  let hari=Math.floor(d/(1000*60*60*24));
+  let jam=Math.floor((d/(1000*60*60))%24);
+  let menit=Math.floor((d/(1000*60))%60);
+  document.getElementById('countdown').innerHTML=hari+' Hari '+jam+' Jam '+menit+' Menit';
+},1000);
+</script>
+
+</body>
+</html>
